@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+<h3>Your Tasks</h3>
+
+{% block content %}
+<form method="POST" class="d-flex mb-3">
+    <input class="form-control" name="task" placeholder="Add new task" required>
+    <button class="btn btn-primary ms-2">Add</button>
+</form>
+
+<table class="table table-bordered bg-white">
+<tr class="table-dark">
+    <th>Task</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+{% for t in tasks %}
+<tr>
+    <td>{{ t[2] }}</td>
+    <td>{{ t[3] }}</td>
+    <td>
+        <a class="btn btn-warning btn-sm" href="/edit/{{t[0]}}">Edit</a>
+        <a class="btn btn-info btn-sm" href="/toggle/{{t[0]}}">Active/Inactive</a>
+        <a class="btn btn-danger btn-sm" href="/delete/{{t[0]}}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
